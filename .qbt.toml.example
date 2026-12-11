@@ -1,0 +1,37 @@
+[qbittorrent]
+addr       = "http://127.0.0.1:6776" # qbittorrent webui-api hostname/ip
+#apikey    = "APIKEY"                # qbittorrent webui-api api key, qbit 5.2.x+ (optional)
+login      = "user"                  # qbittorrent webui-api user (optional)
+password   = "password"              # qbittorrent webui-api password (optional)
+#basicUser = "user"                  # qbittorrent webui-api basic auth user (optional)
+#basicPass = "password"              # qbittorrent webui-api basic auth password (optional)
+
+# some trackers are bugged and need to reannounce before torrent can start
+[reannounce]
+enabled = true  # true or false
+attempts = 10   # attempts to run. Run max 10-30 times
+interval = 7000 # interval between attempts in milliseconds
+
+[rules]
+enabled              = true   # enable or disable rules
+max_active_downloads = 2      # set max active downloads
+
+[[compare]]
+addr       = "http://100.100.100.100:6776"
+login      = "user"
+password   = "password"
+#basicUser = "user"
+#basicPass = "password"
+
+[[compare]] # you can specify multiple compare blocks
+addr       = "http://100.100.100.101:6776"
+login      = "user"
+password   = "password"
+#basicUser = "user"
+#basicPass = "password"
+
+[add]
+# download pieces in sequential order by default, useful for video streaming
+sequential = false
+# prioritize first and last pieces for all new torrents
+first_last_piece = false
